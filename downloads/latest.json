@@ -1,0 +1,11 @@
+{
+    "platforms":  {
+                      "windows-x86_64":  {
+                                             "signature":  "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRZUVhc3A0NFlIdDZVVDdqS0c4dXpNYUs1K1ZRYzFycGVnRjBsYXgxY3NjNExCakFOQS9hclM5bHQrUE1NV1NXMlc1MlFhZHRCdEhtcWNsc3lCclhGbk1UdWRIMVMzNFFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MTgwNTMyCWZpbGU6UE9NT1RJTUUhXzAuMi40X3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjIuNAp2ZS9XcXduRmVVOGZ1bFczUXpzOXVweElDdDJpeURORkY1a2dXZmtTeExMSGdmL1JsTWJDSHNCM2VDRUVEZ1J3bFlBVllvZzJQSksvMGljNkRRMzJBQT09Cg==",
+                                             "url":  "https://pomotime.github.io/downloads/POMOTIME-0.2.4-setup.exe"
+                                         }
+                  },
+    "pub_date":  "2026-12-25T06:36:23Z",
+    "version":  "0.2.4",
+    "notes":  "Updates now come from the POMOTIME! website."
+}

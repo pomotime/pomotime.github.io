@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>POMOTIME! bunny timer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A cozy pomodoro timer for Windows, with a blushing bunny who studies when you do.">
+<meta name="theme-color" content="#f9c3d5">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="preload" href="assets/nunito-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<!-- data-phase recolors the page: focus = pink, short = peach, long = lavender -->
+<body data-phase="focus">
+
+<header class="hero">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="40" height="40">POMOTIME!</a>
+    <a class="navlink" href="#inside">What's inside</a>
+    <a class="navlink" href="#install">How to install</a>
+    <a class="navlink" href="https://ko-fi.com/pomotime" target="_blank" rel="noopener">Buy a carrot <span aria-hidden="true">🥕</span></a>
+  </nav>
+
+  <div class="wrap hero-grid" id="top">
+    <div class="pitch">
+      <h1 data-text="POMOTIME!">POMOTIME!</h1>
+      <p class="lead">A cozy pomodoro timer for Windows, with a blushing bunny who studies when you do.</p>
+      <a class="download" href="downloads/POMOTIME-0.2.4-setup.exe">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Download for Windows
+      </a>
+      <p class="facts">Windows 10 and 11, version 0.2.4, 10 MB</p>
+      <p class="facts not-windows" hidden>It looks like you're not on Windows right now. Open this page on a Windows PC to install it.</p>
+      <p class="facts">Windows will ask if you trust it. <a href="#install">Here's what to click</a>.</p>
+    </div>
+
+    <section class="app" aria-label="Try the timer">
+      <div class="titlebar"><img src="assets/icon.png" alt="" width="22" height="22">POMOTIME!<span>Try me</span></div>
+      <div class="card">
+        <div class="tabs">
+          <button id="tab-focus" data-to="focus" aria-pressed="true">Focus</button>
+          <button id="tab-short" data-to="short" aria-pressed="false">Short break</button>
+          <button id="tab-long" data-to="long" aria-pressed="false">Long break</button>
+        </div>
+        <div class="ring">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs><filter id="crayon" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+            <circle cx="100" cy="100" r="87" fill="#fff9f5"/>
+            <circle class="track" cx="100" cy="100" r="92"/>
+            <circle class="bar" id="bar" cx="100" cy="100" r="92" pathLength="100"/>
+            <g fill="none" stroke="#a8887b" stroke-width="2" filter="url(#crayon)"><circle cx="100" cy="100" r="97.5"/><circle cx="100" cy="100" r="86.5" opacity=".7"/></g>
+          </svg>
+          <picture data-bunny="focus"><source media="(prefers-reduced-motion: reduce)" srcset="assets/bunny-focus.png"><img src="assets/bunny-focus.gif" alt="Bunny writing in a notebook" width="418" height="418"></picture>
+          <picture data-bunny="short" hidden><source media="(prefers-reduced-motion: reduce)" srcset="assets/bunny-short-break.png"><img src="assets/bunny-short-break.gif" alt="Bunny sipping cocoa" width="418" height="418"></picture>
+          <picture data-bunny="long" hidden><source media="(prefers-reduced-motion: reduce)" srcset="assets/bunny-long-break.png"><img src="assets/bunny-long-break.gif" alt="Bunny snuggled under a blanket" width="418" height="418"></picture>
+        </div>
+        <div class="clock">
+          <button id="less" aria-label="Less time">−</button>
+          <output id="time">25:00</output>
+          <button id="more" aria-label="More time">+</button>
+        </div>
+        <div class="controls">
+          <button id="reset" aria-label="Reset"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.05-4.95M4.5 4.5v4h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button id="play" aria-label="Start"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path id="play-icon" d="M8 4.5v15l12-7.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+          <button id="skip" aria-label="Skip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 6v12l9-6zM15.500 6h3v12h-3z" fill="currentColor"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </div>
+</header>
+
+<main>
+  <section class="band inside" id="inside">
+    <div class="wrap">
+      <h2>Little things that help you study</h2>
+      <div class="scenes">
+
+        <article class="scene cream full">
+          <div>
+            <h3>Study, earn carrots, spoil your bunny</h3>
+            <p>Finish a focus session and get one carrot for every 5 minutes. Spend them on outfits, blankets and things for your bunny's room.</p>
+            <ul class="shelf" aria-label="Some things in the carrot shop">
+              <li><img src="assets/shop/pink-bow.svg" alt="">Pink bow<b>10 🥕</b></li>
+              <li><img src="assets/shop/round-glasses.svg" alt="">Study glasses<b>15 🥕</b></li>
+              <li><img src="assets/shop/strawberry-hat.svg" alt="">Strawberry hat<b>30 🥕</b></li>
+            </ul>
+          </div>
+          <div class="room" role="img" aria-label="The bunny in a strawberry hat, snuggled up in a decorated room">
+            <img src="assets/shop/heart-rug.svg" alt="" style="left:14%;bottom:1%;width:72%">
+            <img src="assets/shop/carrot-poster.svg" alt="" style="left:27%;bottom:55%;width:13%">
+            <img src="assets/shop/plant.svg" alt="" style="left:72%;bottom:14%;width:13%">
+            <img src="assets/shop/fairy-lights.svg" alt="" style="left:0;bottom:82%;width:100%">
+            <img src="assets/shop/lamp.svg" alt="" style="left:85%;bottom:14%;width:14%">
+            <img src="assets/shop/window.svg" alt="" style="left:60%;bottom:47%;width:22%">
+            <img src="assets/shop/bookshelf.svg" alt="" style="left:1%;bottom:21%;width:23%">
+            <div class="dressed"><img src="assets/bunny-long-break.png" alt=""><img src="assets/shop/strawberry-hat.svg" alt=""></div>
+          </div>
+        </article>
+
+        <article class="scene pink wide">
+          <div>
+            <h3>A tiny timer that stays on top</h3>
+            <p>Shrink POMOTIME! to a mini timer and drag it anywhere. It floats above your other windows while you work.</p>
+          </div>
+          <div class="desk" aria-hidden="true">
+            <div class="paper"><b>Essay draft</b><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="mini"><img src="assets/bunny-focus.png" alt="" loading="lazy"><div><strong>18:42</strong><small>Focus</small><em><u></u></em></div><span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 5h4.500v14H6zM13.500 5H18v14h-4.500z" fill="currentColor"/></svg></span></div>
+          </div>
+        </article>
+
+        <article class="scene peach">
+          <div>
+            <h3>Start from anywhere</h3>
+            <p>One shortcut starts or pauses the timer from any app. You can pick your own keys.</p>
+          </div>
+          <div class="keys" role="img" aria-label="Control, Alt and P keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>P</kbd></div>
+        </article>
+
+        <article class="scene lavender">
+          <div>
+            <h3>See your week add up</h3>
+            <p>Focus time per day, course and assignment, plus your streak. Export it all to a spreadsheet.</p>
+          </div>
+          <div class="chart" id="chart" role="img" aria-label="Example chart of focus minutes for each day of a week"></div>
+        </article>
+
+        <article class="scene cream wide">
+          <div>
+            <h3>Your homework, ready to start</h3>
+            <p>Connect Canvas to see what's due, or add your own to-dos. Press play on one and the time you study is saved to it.</p>
+          </div>
+          <ul class="work" aria-label="Example assignments">
+            <li style="--c:#e8789e"><p><b>Lab report 3</b><small>Biology, due tomorrow</small></p><mark>due soon</mark></li>
+            <li style="--c:#9a82e0"><p><b>Problem set 7</b><small>Calculus, due Friday</small></p></li>
+            <li style="--c:#e39a72"><p><b>Reading response</b><small>World history, due Sunday</small></p></li>
+          </ul>
+        </article>
+      </div>
+      <p class="sample">The assignments and study times shown here are examples.</p>
+
+      <ul class="more">
+        <li><b>Rain, café or lo-fi</b>Pick a background sound and it plays while you focus.</li>
+        <li><b>A daily goal</b>Choose how long you want to focus each day and the bunny cheers you on.</li>
+        <li><b>Pretty colors</b>Bunny pink, strawberry milk, matcha or lavender, all with a dark mode.</li>
+        <li><b>Your own lengths</b>Set focus, short breaks and long breaks to whatever suits you.</li>
+        <li><b>Soft chimes</b>A gentle sound and a Windows notification when time is up.</li>
+        <li><b>Minutes by the clock</b>The icon near your Windows clock shows the minutes left.</li>
+        <li><b>Easy updates</b>POMOTIME! checks GitHub for new versions and asks before updating. You can turn the check off.</li>
+        <li><b>Just for you</b>The app has no account, analytics or tracking, and your study history stays on your PC. This website only counts visits, without cookies.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band install" id="install">
+    <div class="wrap">
+      <h2>How to install it</h2>
+      <p class="lead">POMOTIME! is a small app without a paid signing certificate, so Windows doesn't recognize it yet and will double-check with you.</p>
+      <ol>
+        <li>
+          <h3>Download it</h3>
+          <p>If Edge says the file isn't commonly downloaded, open the <b>⋯</b> menu beside it and choose <b>Keep</b>, then <b>Show more</b> and <b>Keep anyway</b>.</p>
+        </li>
+        <li>
+          <h3>Open the file</h3>
+          <p>If you see "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>. Only do this for a copy you got from this page.</p>
+        </li>
+        <li>
+          <h3>Say hi to the bunny</h3>
+          <p>Follow the installer, then open POMOTIME! from the Start menu. It installs just for you, so you don't need an admin password.</p>
+        </li>
+      </ol>
+      <details>
+        <summary>No "Run anyway" button?</summary>
+        <p>Your PC may have Smart App Control turned on, or be managed by your school or work. Those block apps like this one completely, so POMOTIME! can't be installed there for now.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/bunny-long-break.png"><img src="assets/bunny-long-break.gif" alt="Bunny snuggled under a blanket on a lavender pillow" width="418" height="418" loading="lazy"></picture>
+    <div>
+      <h2>The bunny saved you a seat</h2>
+      <a class="download" href="downloads/POMOTIME-0.2.4-setup.exe">Download for Windows</a>
+      <p class="facts">Windows 10 and 11, version 0.2.4, 10 MB</p>
+      <p class="tip-note">POMOTIME! is free. If it helps you study, you can leave a tip.</p>
+      <a class="tip" href="https://ko-fi.com/pomotime" target="_blank" rel="noopener">Buy the bunny a carrot <span aria-hidden="true">🥕</span></a>
+    </div>
+  </div>
+</footer>
+
+<div class="stroll" aria-hidden="true"><i></i><img src="assets/bunny-short-break.png" alt=""></div>
+
+<script src="script.js"></script>
+<script data-goatcounter="https://snowstarz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
